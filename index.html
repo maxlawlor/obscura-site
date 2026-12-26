@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Obscura | Toronto Post-Production & Video Editing — Max Lawlor</title>
-    <!-- Brand fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>Obscura | Toronto Post-Production & AI Previz Studio — Max Lawlor</title>
+    <script>document.documentElement.className = 'js'</script>
 
+    <!-- Brand font, served from this site -->
+    <link rel="preload" href="/fonts/red-hat-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/src/style.css">
 
     <!-- Favicons -->
     <link rel="icon" type="image/svg+xml" href="/logo/favicon/favicon.svg">
@@ -17,16 +17,15 @@
     <link rel="apple-touch-icon" href="/logo/favicon/apple-touch-icon.png">
     <link rel="manifest" href="/logo/favicon/site.webmanifest">
 
-    <!-- Preconnect hints -->
+    <!-- Thumbnails come from YouTube; the player loads only when a spot is opened -->
     <link rel="preconnect" href="https://i.ytimg.com">
-    <link rel="preconnect" href="https://www.youtube-nocookie.com">
-    <link rel="preconnect" href="https://googlevideo.com" crossorigin>
-    <link rel="preconnect" href="https://www.youtube.com">
+    <link rel="dns-prefetch" href="https://www.youtube.com">
+    <link rel="dns-prefetch" href="https://www.youtube-nocookie.com">
 
     <!-- SEO / Social -->
-    <meta name="description" content="Obscura is a Toronto-based post-production studio founded by Max Lawlor, specializing in video editing, motion graphics, and generative AI for advertising and branded content.">
+    <meta name="description" content="Obscura is a Toronto post-production studio founded by Max Lawlor: AI previz and animatics for advertising, video editing, and motion graphics. A decade of agency craft, pointed at frontier tools.">
     <meta property="og:title" content="Obscura">
-    <meta property="og:description" content="Toronto post-production studio specializing in video editing, motion graphics, and generative AI. Founded by Max Lawlor.">
+    <meta property="og:description" content="Toronto post-production studio: AI previz & animatics for agencies, video editing, motion graphics. Founded by Max Lawlor.">
     <meta property="og:url" content="https://www.obscura.life/">
     <meta property="og:image" content="https://www.obscura.life/og-image.png">
     <meta property="og:image:width"  content="1200">
@@ -36,223 +35,7 @@
     <meta name="twitter:image" content="https://www.obscura.life/og-image.png">
     <meta property="og:type" content="website">
     <link rel="canonical" href="https://www.obscura.life/">
-    <style>
-        :root {
-            --accent-color: #0455BF;      /* blue */
-            --background-color: #FFCB00;  /* yellow */
-            --text-color: #1A1A1A;        /* near-black */
-            --card-bg-color: #FAFAFA;     /* white for panels */
-            --border-radius-xl: 1rem;
-            --soft-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08),
-                           0 4px 6px -2px rgba(0, 0, 0, 0.04);
-            --spectral-gradient: linear-gradient(90deg,
-                hsl(210, 80%, 55%), hsl(220, 80%, 55%), hsl(230, 80%, 55%)); /* cleaned to a blue gradient */
-            --font-sans: "Red Hat Display", system-ui, sans-serif;
-        }
 
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-                scroll-behavior: auto !important;
-            }
-        }
-
-        body {
-            background-color: var(--background-color);
-            color: var(--text-color);
-            font-family: var(--font-sans);
-            margin: 0;
-            padding: 0;
-            font-size: 16px;
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 2rem;
-        }
-
-        section {
-            padding: 60px 0;          /* consistent breathing room */
-            /* removed min-height that forced huge yellow gaps */
-        }
-
-        h1, h2, h3, .logo {
-            color: var(--accent-color);
-            font-weight: 600;
-            font-family: var(--font-sans);
-        }
-
-        .logo {
-            display:inline-block; width:45vw; max-width:600px; height:auto;
-            transition: transform 0.5s ease;
-            cursor: default;
-        }
-        .logo:hover {
-            transform: scale(1.015);
-
-        }
-        @media (prefers-reduced-motion: reduce) {
-            .logo { transition: none; }
-            .logo:hover { transform: none; }
-        }
-
-        /* Generic Section Styling */
-        .section-content {
-            background-color: var(--card-bg-color);
-            padding: 2rem;
-            border-radius: var(--border-radius-xl);
-            box-shadow: var(--soft-shadow);
-            margin-top: 0; /* consistent spacing — rely on section padding */
-        }
-
-        /* Portfolio Section */
-        #portfolio-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Responsive grid */
-            gap: 1.5rem;
-        }
-        .portfolio-item {
-            background-color: var(--card-bg-color);
-            border-radius: var(--border-radius-xl);
-            box-shadow: var(--soft-shadow);
-            overflow: hidden;
-            position: relative;
-            aspect-ratio: 16 / 9;
-        }
-        .portfolio-item iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-        .portfolio-item .placeholder {
-            width:100%; height:100%;
-            background-color:#000;
-            display:flex; align-items:center; justify-content:center;
-            cursor:pointer;
-            transition:filter .3s ease;
-            position:relative;
-        }
-        .portfolio-item .placeholder:hover { filter:brightness(1.2); }
-        .portfolio-item .placeholder::after {
-            content:'▶';
-            font-size:3rem;
-            color:#FFCB00;
-            text-shadow:0 0 6px rgba(0,0,0,.6);
-            pointer-events:none;
-            position:absolute;
-            top:50%;
-            left:50%;
-            transform:translate(-50%, -50%);
-        }
-
-
-        /* About / Contact */
-        .contact-links a:hover {
-            text-decoration: underline;
-             background-image: var(--spectral-gradient);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-
-        /* Footer */
-        footer {
-            text-align: center;
-            padding: 2rem;
-            font-size: 0.8em;
-            border-top: 1px solid #222;
-        }
-        #easter-egg {
-            cursor: help;
-            text-decoration: underline dotted;
-        }
-
-        /* Accessibility */
-        *:focus-visible {
-            outline: 2px solid var(--accent-color);
-            outline-offset: 2px;
-        }
-
-        #landing-hero{
-            position:relative;width:100%;height:100vh;overflow:hidden;
-            display:flex;align-items:center;justify-content:center;
-        }
-        .landing-inner{
-            text-align:center;
-            position:relative;
-            z-index:5;
-            opacity:0;
-            animation:fadeIn 1s ease-out .3s forwards;
-        }
-        .landing-nav{
-            margin-top:0.15rem;
-            display:flex;
-            gap:2rem;
-            justify-content:center;
-            flex-wrap:wrap;
-        }
-        .landing-link{color:var(--accent-color);font-family:var(--font-sans);font-weight:600;
-            text-decoration:none;font-size:1.25rem;transition:color .3s;
-            opacity:0;
-            animation:fadeIn .8s ease-out .6s forwards;
-        }
-        .landing-link:hover{color:#fff;}
-        section:not(#landing-hero){scroll-margin-top:80px;}
-
-        /* Portfolio reveal animation */
-        .portfolio-item        {opacity:0; transform:translateY(20px);
-                                transition:opacity .6s ease, transform .6s ease;}
-        .portfolio-item.visible{opacity:1; transform:translateY(0);}
-
-        /* Mobile tweaks */
-        @media (max-width:600px){
-          .logo          { width: 90vw; max-width: 400px; } /* Doubled size for mobile */
-          .landing-nav     {flex-direction:column; gap:1rem;}
-          #portfolio-grid  {grid-template-columns:repeat(auto-fit,minmax(160px,1fr));}
-          /* No longer needed after removing .portfolio-intro */
-
-        }
-
-
-        /* Lightbox */
-        #lightbox{
-            position:fixed; inset:0;
-            background:rgba(0,0,0,.8);
-            display:flex; align-items:center; justify-content:center;
-            visibility:hidden; opacity:0; transition:opacity .3s ease;
-            z-index:200;
-        }
-        #lightbox.visible{visibility:visible; opacity:1;}
-        #lightbox-content{width:90vw; max-width:1280px; aspect-ratio:16/9; max-height:90vh;}
-        #lightbox-content iframe{width:100%; height:100%; border:none;}
-        #lightbox-close{
-            position:absolute; top:20px;  right:30px;
-            font-size:2rem; color:#fff; cursor:pointer; user-select:none;
-        }
-        @keyframes fadeIn{
-            from{opacity:0;}
-            to  {opacity:1;}
-        }
-
-    
-        /* SEO heading — visible to crawlers, tucked above logo */
-        .site-heading {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            padding: 0;
-            margin: -1px;
-            overflow: hidden;
-            clip-path: inset(50%);
-            white-space: nowrap;
-            border: 0;
-        }
-    </style>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -260,7 +43,7 @@
       "name": "Obscura",
       "alternateName": "Obscura Creative Inc.",
       "image": "https://www.obscura.life/og-image.png",
-      "description": "Toronto-based post-production studio specializing in video editing, motion graphics, and generative AI for advertising and branded content.",
+      "description": "Toronto post-production studio: AI previz and animatics for advertising, video editing, and motion graphics for agencies and branded content.",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Toronto",
@@ -279,263 +62,154 @@
       "sameAs": [
         "https://www.linkedin.com/in/max-lawlor/"
       ],
-      "knowsAbout": ["Video Editing", "Post-Production", "Motion Graphics", "Generative AI", "Advertising"],
+      "knowsAbout": ["AI Previz", "AI Animatics", "Video Editing", "Post-Production", "Motion Graphics", "Generative AI Production", "Advertising"],
       "areaServed": {
         "@type": "Place",
         "name": "Toronto, Canada"
       }
     }
     </script>
+    <script type="module" src="/src/main.js"></script>
 </head>
 <body>
+    <a class="skip" href="#work">Skip to the work</a>
 
-
-    <!-- Landing Hero -->
-    <section id="landing-hero">
-        <!-- Sphere canvas removed -->
-        <div class="landing-inner">
-            <h1 class="site-heading">Obscura — Toronto Video Editing, Post-Production & Generative AI Studio</h1>
-            <img src="/logo/Obscura-logo.svg"
-                 alt="Obscura"
-                 class="logo" />
-            <nav class="landing-nav" role="navigation">
-                <a href="#portfolio"      class="landing-link">Portfolio</a>
-                <a href="#about"          class="landing-link">About</a>
-                <a href="#connect"        class="landing-link">Connect</a>
-            </nav>
-        </div>
-    </section>
-
-
+    <header class="wrap site-head">
+        <h1 class="brand">
+            <a href="/"><img src="/logo/Obscura-logo-tight.svg" width="310" height="168"
+                alt="Obscura — Toronto AI Previz, Animatics, Video Editing &amp; Post-Production Studio"></a>
+        </h1>
+        <nav class="nav" aria-label="Main">
+            <a href="#work">Work</a>
+            <a href="#ai-production">AI Production</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
 
     <main>
-
-        <section id="portfolio" class="container">
-            <div class="section-content">
-                <h2>Portfolio</h2>
-                <!-- Click any thumbnail to view the spot in full screen. -->
-                <div id="portfolio-grid">
-                    <!-- Portfolio items will be injected by JS -->
+        <!-- The headline starts as a pile of clips and cuts itself into a sequence. -->
+        <section class="wrap hero">
+            <p class="cut" id="cut">
+                <span class="clip clip--white" style="--i: 0; --mess: rotate(-6deg) translate(0.03em, 0.12em)">Got a</span>
+                <!-- frame:0 --i: 1; --mess: rotate(8deg) translate(-0.06em, -0.1em) -->
+                <span class="clip clip--blue" style="--i: 2; --mess: rotate(4deg) translate(-0.1em, 0.1em)">bunch</span>
+                <span class="clip clip--white" style="--i: 3; --mess: rotate(-13deg) translate(0.02em, -0.14em)">of</span>
+                <span class="clip clip--blue" style="--i: 4; --mess: rotate(3deg) translate(-0.04em, 0.08em)">footage</span>
+                <!-- frame:1 --i: 5; --mess: rotate(-9deg) translate(0.08em, 0.12em) -->
+                <span class="clip clip--white" style="--i: 6; --mess: rotate(10deg) translate(0.06em, -0.06em)">that</span>
+                <span class="clip clip--blue" style="--i: 7; --mess: rotate(-4deg) translate(-0.08em, 0.14em)">needs</span>
+                <span class="clip clip--white" style="--i: 8; --mess: rotate(15deg) translate(0em, -0.12em)">to</span>
+                <!-- frame:2 --i: 9; --mess: rotate(-7deg) translate(-0.1em, 0.06em) -->
+                <span class="clip clip--blue" style="--i: 10; --mess: rotate(5deg) translate(0.05em, 0.1em)">become</span>
+                <span class="clip clip--white" style="--i: 11; --mess: rotate(-16deg) translate(-0.04em, -0.14em)">a</span>
+                <span class="clip clip--blue" style="--i: 12; --mess: rotate(-3deg) translate(0.06em, 0.1em)">thing?</span>
+            </p>
+            <script>
+                // Start as a pile, then cut together. Skipped when the visitor asks for less motion.
+                (function () {
+                    var cut = document.getElementById('cut');
+                    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                    cut.classList.add('is-pile');
+                    window.obscuraCut = setTimeout(function () { cut.classList.remove('is-pile'); }, 1100);
+                })();
+            </script>
+            <div class="hero__answer">
+                <p class="answer">That’s our thing.</p>
+                <button class="recut" type="button" hidden>
+                    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg>
+                    <span class="when-pile">Cut it together</span>
+                    <span class="when-cut">Scatter it again</span>
+                </button>
+            </div>
+            <div class="hero__foot">
+                <p class="lede">Obscura is a Toronto post-production studio: AI previz and animatics for advertising, video editing, and motion graphics. A decade of agency craft, pointed at frontier tools.</p>
+                <div class="actions">
+                    <a class="btn btn--ink" href="mailto:max@obscura.life">Email Max</a>
+                    <a class="btn btn--line" href="#work">Watch the work</a>
                 </div>
             </div>
         </section>
 
-
-        <section id="about" class="container">
-            <div class="section-content">
-                <h2>About Obscura</h2>
-                <p>Founded by <strong>Max Lawlor</strong>, Obscura is a Toronto post-production studio specializing in video editing, motion graphics, and generative AI. We’re obsessed with the future, the past, and the space where creativity meets technology. Also: high standards. And irreverence. That’s part of it too.</p>
-
+        <section id="work" class="band band--navy">
+            <div class="wrap">
+                <div class="work__head">
+                    <h2 class="display">Work</h2>
+                    <p><!-- spots:count --> spots. Pick one to watch.</p>
+                </div>
+                <!-- spots:lead -->
+                <div class="spots" id="spots">
+                    <!-- spots:tiles -->
+                </div>
+                <div class="work__more">
+                    <button class="btn btn--yellow" type="button" id="more" data-total="<!-- spots:count -->" aria-expanded="false" aria-controls="spots" hidden>Show all <!-- spots:count --> spots</button>
+                </div>
             </div>
         </section>
 
-        <!-- Connect section -->
-        <section id="connect" class="container">
-          <div class="section-content">
-            <h2>Connect</h2>
-            <p class="contact-links">
-              Got a bunch of footage that needs to become a thing? That’s our thing.<br>
-              Email: <a href="mailto:max@obscura.life">max@obscura.life</a><br>
-              <a href="https://www.linkedin.com/in/max-lawlor/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            </p>
-          </div>
+        <section id="ai-production" class="wrap section">
+            <h2 class="display display--blue">AI Production</h2>
+            <p class="statement"><strong>Got a script that needs to exist before it exists? Also our thing.</strong> Test-ready animatics and previz, made with AI and cut with a decade of broadcast taste. See three ideas moving before you commit a production budget to one.</p>
+
+            <div class="offer">
+                <div>
+                    <h3>What we make</h3>
+                    <ul>
+                        <li>AI animatics and previz for PPMs and testing.</li>
+                        <li>Finished-look test spots for consumer research.</li>
+                        <li>Cutdowns and versions from existing spots.</li>
+                        <li>Full AI-driven production, scoped case by case.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>How it works</h3>
+                    <p>Script and references in. Styleframes lock the look — two looks per scene, so decisions stay decisions. Then a full v1, two rounds of revisions, and delivery in whatever formats your workflow wants. Most :30s run five to ten working days, end to end.</p>
+                </div>
+                <div>
+                    <h3>What we need to start</h3>
+                    <p>Your script or brief, any brand assets or references, deliverable specs, and the deadline. Quotes come back within a day of a completed intake.</p>
+                </div>
+                <div>
+                    <h3>Rights, handled like adults</h3>
+                    <p>Closed pipeline. Client material never trains public models. Human-authored throughout, with licensed-model options where a job calls for them. And test-stage work is built to stay safely inside likeness and IP lines — we flag anything that won’t.</p>
+                </div>
+            </div>
+
+            <p class="reel">Reel available on request: <a href="mailto:max@obscura.life">max@obscura.life</a></p>
+        </section>
+
+        <section id="about" class="wrap section about">
+            <h2 class="display display--blue">About</h2>
+            <div class="about__text">
+                <p>Founded by <strong>Max Lawlor</strong> after a decade inside Toronto’s agencies, Obscura is a post-production studio for advertising and branded content: video editing, motion graphics, and AI production.</p>
+                <p>We’re obsessed with the future, the past, and the space where creativity meets technology. Also: high standards. And irreverence. That’s part of it too.</p>
+            </div>
+        </section>
+
+        <section id="contact" class="band band--blue">
+            <div class="wrap contact">
+                <h2>Tell Max what you’ve got.</h2>
+                <a class="contact__email" href="mailto:max@obscura.life">max@obscura.life</a>
+                <p>Or find Max on <a href="https://www.linkedin.com/in/max-lawlor/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p>
+            </div>
         </section>
     </main>
 
-    <footer>
-        <p>©2026 Obscura Creative Inc. <span id="easter-egg" title="What could it be?" aria-label="Hidden message trigger">All rights reserved.</span></p>
+    <footer class="wrap site-foot">
+        <img src="/logo/Obscura-logo-tight.svg" alt="Obscura" width="310" height="168" loading="lazy">
+        <p>
+            <span>©2026 Obscura Creative Inc., Toronto.</span>
+            <button class="egg" type="button" id="egg" title="What could it be?" aria-expanded="false" aria-controls="egg-says">All rights reserved.</button>
+            <strong id="egg-says" hidden>None shall hold the Scepter of Alex.</strong>
+        </p>
     </footer>
 
-    <!-- Lightbox modal -->
-    <div id="lightbox" aria-hidden="true">
-        <div id="lightbox-content"></div>
-        <span id="lightbox-close" aria-label="Close lightbox">×</span>
-    </div>
-
-    <script>
-        // YouTube IFrame API — loaded on-demand when first video is clicked
-        var ytApiReady = new Promise(function(resolve) {
-            window.onYouTubeIframeAPIReady = resolve;
-        });
-        var ytApiLoaded = false;
-        function loadYouTubeAPI() {
-            if (ytApiLoaded) return ytApiReady;
-            ytApiLoaded = true;
-            var tag = document.createElement('script');
-            tag.src = 'https://www.youtube.com/iframe_api';
-            document.head.appendChild(tag);
-            return ytApiReady;
-        }
-    </script>
-    <script type="module">
-        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        // --- INITIALIZATION FUNCTION ---
-        function initializeSite() {
-            if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-            if (location.hash) {
-                history.replaceState(null, '', location.pathname + location.search);
-            }
-            window.scrollTo(0, 0);
-
-            initPortfolio();
-            initFooterEasterEgg();
-        }
-
-        // --- PORTFOLIO SECTION ---
-        function initPortfolio() {
-            const portfolioGrid = document.getElementById('portfolio-grid');
-            if (!portfolioGrid) return;
-
-            // Reveal items when they enter viewport
-            const revealObs = new IntersectionObserver(entries=>{
-                entries.forEach(e=>{
-                    if(e.isIntersecting){
-                        e.target.classList.add('visible');
-                        revealObs.unobserve(e.target);
-                    }
-                });
-            },{threshold:0.15});
-
-            // Pagination state
-            const PAGE_SIZE = 9;
-            let currentPage = 0;
-
-            // Fetch portfolio data and build the grid
-            fetch('/content/portfolio.json')
-                .then(r => r.json())
-                .then(list => {
-                    // sort by Rank if present
-                    list.sort((a, b) => (a.Rank || 0) - (b.Rank || 0));
-
-                    function renderPage() {
-                        const start = currentPage * PAGE_SIZE;
-                        const end   = start + PAGE_SIZE;
-                        const slice = list.slice(start, end);
-
-                        slice.forEach(entry => {
-                            const id    = entry.VideoID || entry.id || entry.videoId;
-                            const title = entry.Title    || entry.title || '';
-                            if (!id) return;
-
-                            const item = document.createElement('div');
-                            item.className = 'portfolio-item';
-                            item.dataset.videoId = id;
-                            item.setAttribute('aria-label', title);
-
-                            const placeholder = document.createElement('div');
-                            placeholder.className = 'placeholder';
-                            placeholder.setAttribute('role', 'button');
-                            placeholder.setAttribute('tabindex', '0');
-                            placeholder.setAttribute('aria-label', `Play ${title}`);
-                            const thumb = document.createElement('img');
-                            thumb.src = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
-                            thumb.alt = title;
-                            thumb.loading = 'lazy';
-                            thumb.decoding = 'async';
-                            thumb.style.cssText = 'width:100%;height:100%;object-fit:cover;';
-                            placeholder.appendChild(thumb);
-
-                            item.appendChild(placeholder);
-                            portfolioGrid.appendChild(item);
-                            revealObs.observe(item);
-
-                            // (Auto-open first video removed)
-
-                            placeholder.addEventListener('click',   () => openLightbox(id, title));
-                            placeholder.addEventListener('keypress',e => {
-                                if (e.key === 'Enter' || e.key === ' ') openLightbox(id, title);
-                            });
-                        });
-
-                        if ((currentPage + 1) * PAGE_SIZE < list.length) addLoadMoreButton();
-                    }
-
-                    function addLoadMoreButton() {
-                        const btn = document.createElement('button');
-                        btn.textContent = 'Load More';
-                        btn.style.cssText = 'grid-column: 1 / -1; margin: 1rem auto; padding: .75rem 1.5rem; background: var(--accent-color); color:#fff; border:none; border-radius:8px; cursor:pointer; font-weight:bold;';
-                        btn.addEventListener('click', () => {
-                            btn.remove();
-                            currentPage++;
-                            renderPage();
-                        });
-                        portfolioGrid.appendChild(btn);
-                    }
-
-                    renderPage();   // initial page
-                })
-                .catch(err => console.error('Failed to load portfolio.json', err));
-        }
-
-        // --- LIGHTBOX ---
-        const lightbox      = document.getElementById('lightbox');
-        const lightboxInner = document.getElementById('lightbox-content');
-        const lightboxClose = document.getElementById('lightbox-close');
-
-        // Per-video start offsets (seconds) to skip slates/beeps
-        const VIDEO_START_OFFSETS = { 'rfxJ3c8gAgc': 2, '486eRp3JdjI': 2, 'SZOTSaofOG4': 2 };
-
-        let ytPlayer = null;
-
-        function openLightbox(id, title='') {
-            if (!lightbox) return;
-            loadYouTubeAPI().then(() => _openLightbox(id, title));
-        }
-        function _openLightbox(id, title='') {
-            const startSec = VIDEO_START_OFFSETS[id] || 0;
-
-            // Clean up any previous player
-            if (ytPlayer) { try { ytPlayer.destroy(); } catch(e) {} ytPlayer = null; }
-            lightboxInner.innerHTML = '<div id="yt-player"></div>';
-            lightboxInner.querySelector('#yt-player').style.cssText = 'width:100%;height:100%;';
-
-            lightbox.classList.add('visible');
-            lightbox.setAttribute('aria-hidden','false');
-
-            ytPlayer = new YT.Player('yt-player', {
-                videoId: id,
-                host: 'https://www.youtube-nocookie.com',
-                playerVars: {
-                    autoplay: 1, playsinline: 1, rel: 0,
-                    modestbranding: 1, vq: 'hd1080', hd: 1,
-                    start: startSec
-                },
-                events: {
-                    onReady: (e) => { if (startSec) e.target.seekTo(startSec, true); e.target.playVideo(); }
-                }
-            });
-        }
-
-        if (lightboxClose) {
-            lightboxClose.addEventListener('click', closeLightbox);
-            lightbox.addEventListener('click', (e)=> { if(e.target===lightbox) closeLightbox(); });
-            document.addEventListener('keydown', (e)=> { if(e.key==='Escape') closeLightbox(); });
-        }
-
-        function closeLightbox() {
-            if (ytPlayer) { try { ytPlayer.destroy(); } catch(e) {} ytPlayer = null; }
-            lightbox.classList.remove('visible');
-            lightbox.setAttribute('aria-hidden','true');
-            lightboxInner.innerHTML='';
-        }
-
-
-
-        // --- FOOTER EASTER EGG ---
-        function initFooterEasterEgg() {
-            const eggTrigger = document.getElementById('easter-egg');
-            if (eggTrigger) {
-                eggTrigger.addEventListener('click', () => {
-                    alert("None shall hold the Scepter of Alex");
-                });
-            }
-        }
-
-        // --- START THE SITE ---
-        document.addEventListener('DOMContentLoaded', () => {
-            initializeSite();
-        });
-    </script>
+    <!-- Video player; opened from a spot -->
+    <dialog class="lightbox" id="lightbox" aria-label="Video player">
+        <button class="lightbox__close" type="button" aria-label="Close video">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5 19 19M19 5 5 19"/></svg>
+        </button>
+        <div class="lightbox__frame" id="lightbox-frame"></div>
+    </dialog>
 </body>
 </html>
